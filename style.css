@@ -15,7 +15,7 @@ button{font:inherit;cursor:pointer}
 .side::after{content:"";position:absolute;inset:auto 120px -50px auto;width:150px;height:150px;border-radius:50%;background:var(--leaf);opacity:.8}
 .tag{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#d9b98f}
 .side h1{font-size:clamp(38px,4.4vw,64px);margin:18px 0 18px;color:#fff7e8;position:relative;z-index:1}
-.side h1 em{font-style:normal;color:#ef8f78}
+.side h1 em{font-style:normal;color:#f6c667}
 .side p.lead{color:#cdb99d;font-size:16px;max-width:360px;position:relative;z-index:1}
 .steps{margin-top:auto;position:relative;z-index:1;display:grid;gap:12px;padding-bottom:0}
 .stp{display:flex;align-items:center;gap:14px;color:#8f7a65;font-weight:600;font-size:15px;transition:.3s}
@@ -66,7 +66,7 @@ button{font:inherit;cursor:pointer}
 @media(max-width:900px){
   .split{display:block}
   .side{position:relative;height:auto;padding:28px 24px 26px}
-  .side::before{width:220px;height:220px;inset:auto -70px -90px auto}.side::after{display:none}
+  .side::before{width:150px;height:150px;inset:auto -50px -70px auto}.side::after{display:none}
   .side h1{font-size:34px;margin:10px 0 8px}.side p.lead,.steps{display:none}
   .stage{padding:28px 20px 48px}.fields,.list.two{grid-template-columns:1fr}
 }

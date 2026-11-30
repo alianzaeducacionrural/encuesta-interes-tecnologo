@@ -6,7 +6,7 @@
 <div class="adm">
 <aside>
  <span class="tag">Panel de administración</span>
- <h1>Filtros</h1><p>Se combinan entre sí; institución depende del municipio y técnico de la universidad.</p>
+ <h1>Filtros</h1><button class="btn ghost" id="ft" type="button">Mostrar / ocultar filtros</button><div class="fl"><p>Se combinan entre sí; institución depende del municipio y técnico de la universidad.</p>
  <div class="grp"><label>Buscar</label><input id="q" placeholder="Nombre, correo o celular"></div>
  <div class="grp"><label>Municipio</label><select id="fm"></select></div>
  <div class="grp"><label>Institución educativa</label><select id="fi"></select></div>
@@ -17,7 +17,7 @@
  <div class="grp"><label>Interés en continuar</label><select id="fin"></select></div>
  <button class="btn ghost" id="clr">Limpiar filtros</button>
  <button class="btn" id="csv">Descargar CSV</button>
-</aside>
+</div></aside>
 <main>
  <div class="top"><div><h2>Interés en el nivel tecnológico</h2><span id="n"></span></div></div>
  <div class="stats">
@@ -60,6 +60,6 @@ function render(){
 $("csv").onclick=()=>{const q=v=>`"${String(v).replace(/"/g,'""')}"`;
  const t=[COLS.map(c=>q(c[1])).join(",")].concat(view.map(r=>COLS.map(c=>q(cell(c[0],r[c[0]]))).join(","))).join("\n");
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+t],{type:"text/csv"}));a.download="respuestas.csv";a.click()};
-setup();
+setup();$("n").textContent="Cargando respuestas…";$("ft").onclick=()=>document.querySelector("aside").classList.toggle("open");
 call({action:"list"}).then(r=>{rows=(r.rows||[]).reverse();render()}).catch(()=>{$("n").textContent="No se pudo cargar"});
 </script></body></html>

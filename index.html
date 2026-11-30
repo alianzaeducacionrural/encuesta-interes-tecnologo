@@ -23,7 +23,7 @@
    <label class="fld full"><span>Nombre completo</span><input name="nombre" autocomplete="name" required></label>
    <label class="fld"><span>Número de celular</span><input name="celular" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9 +]{7,15}" required></label>
    <label class="fld"><span>Correo electrónico</span><input name="correo" type="email" autocomplete="email" required></label>
-   <label class="fld"><span>Municipio donde vives</span><select id="mun" name="municipio" required></select></label>
+   <label class="fld"><span>Municipio donde te graduaste</span><select id="mun" name="municipio" required></select></label>
    <label class="fld"><span>Institución educativa donde te graduaste de once</span><select id="ie" name="institucion" required></select></label>
    <label class="fld"><span>Universidad donde cursaste el técnico</span><select id="uni" name="universidad" required></select></label>
    <label class="fld"><span>Programa técnico que estás finalizando</span><select id="prog" name="programa" required></select></label>
@@ -48,6 +48,17 @@
 </form>
 <div class="done" id="ok" hidden><div class="big">🎓</div><h2>¡Gracias por responder!</h2><p class="sub">Tu proyecto de vida continúa. Pronto te contaremos las opciones para seguir creciendo.</p><button class="btn dark" onclick="location.reload()">Enviar otra respuesta</button></div>
 </section></div>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mt">
+ <div class="box" id="mbox">
+  <div id="mview">
+   <h3 id="mt">Confirma tus datos</h3><p class="sub" style="margin-bottom:16px;color:var(--muted)">Revisa que todo esté bien antes de enviar.</p>
+   <dl class="sum" id="sum"></dl>
+   <div class="mact"><button type="button" class="btn ghost" id="mno">Revisar</button><button type="button" class="btn" id="myes">Confirmar y enviar</button></div>
+  </div>
+  <div id="mload" hidden><div class="spin"></div><h3>Enviando tu respuesta…</h3><p style="color:var(--muted)">No cierres esta ventana.</p></div>
+  <div id="merr" hidden><div class="big">⚠️</div><h3 id="merrt"></h3><div class="mact"><button type="button" class="btn" id="mclose">Entendido</button></div></div>
+ </div>
+</div>
 <script src="config.js"></script><script src="data.js"></script>
 <script>
 const $=id=>document.getElementById(id),L="ABCDEFG";
@@ -74,11 +85,20 @@ function valid(){const s=steps[cur];
  for(const n of need)if(!$("f").querySelector(`[name=${n}]:checked`)){$("m").textContent="Por favor elige una opción para continuar.";return false}
  return true}
 $("back").onclick=()=>go(cur-1);
-$("next").onclick=async()=>{if(!valid())return;if(cur<2)return go(cur+1);
+const sum=[["Nombre","nombre"],["Celular","celular"],["Correo","correo"],["Municipio","municipio"],["Institución","institucion"],["Universidad","universidad"],["Programa técnico","programa"],["Año","anio"]];
+const show=id=>{for(const x of["mview","mload","merr"])$(x).hidden=x!==id};
+let sending=false; // evita doble envío por doble clic o toques repetidos
+$("next").onclick=()=>{if(!valid())return;if(cur<2)return go(cur+1);
+ const f=$("f"),esc=t=>t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+ $("sum").innerHTML=sum.map(([l,n])=>`<dt>${l}</dt><dd>${esc(f[n].value)}</dd>`).join("")+`<dt>¿Continuar al nivel tecnológico?</dt><dd>${esc(f.querySelector("[name=interes]:checked").value)}</dd><dt>Autoriza contacto</dt><dd>${esc(f.querySelector("[name=aut]:checked").value)}</dd>`;
+ show("mview");$("modal").hidden=false;$("myes").focus()};
+$("mno").onclick=()=>{if(!sending)$("modal").hidden=true};
+$("mclose").onclick=()=>{$("modal").hidden=true};
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!sending)$("modal").hidden=true});
+$("myes").onclick=async()=>{if(sending)return;sending=true;show("mload");
  const f=$("f"),v=n=>f[n].value,all=n=>[...f.querySelectorAll(`[name=${n}]:checked`)].map(x=>x.value);
- $("next").disabled=true;$("next").textContent="Enviando…";
- const r=await call({nombre:v("nombre"),celular:v("celular"),correo:v("correo"),municipio:v("municipio"),institucion:v("institucion"),universidad:v("universidad"),programa:v("programa"),anio:+v("anio"),interes:f.querySelector("[name=interes]:checked").value,motivaciones:all("motiv"),dificultades:all("dif"),otra_dificultad:v("otra_dificultad")||null,necesidad:v("necesidad")||null,autoriza:f.querySelector("[name=aut]:checked").value==="Sí, autorizo."?"Sí":"No"}).catch(()=>({error:"Sin conexión, intenta de nuevo"}));
- $("next").disabled=false;
- if(r.error){$("m").textContent="No se pudo enviar: "+r.error;$("next").textContent="Enviar respuestas ✓";return}
- f.hidden=true;$("ok").hidden=false;document.querySelector(".bar").hidden=true;dots.forEach(d=>d.classList.add("done"))};
+ const r=await call({nombre:v("nombre").trim(),celular:v("celular").trim(),correo:v("correo").trim(),municipio:v("municipio"),institucion:v("institucion"),universidad:v("universidad"),programa:v("programa"),anio:+v("anio"),interes:f.querySelector("[name=interes]:checked").value,motivaciones:all("motiv"),dificultades:all("dif"),otra_dificultad:v("otra_dificultad")||null,necesidad:v("necesidad")||null,autoriza:f.querySelector("[name=aut]:checked").value==="Sí, autorizo."?"Sí":"No"}).catch(()=>({error:"Sin conexión. Revisa tu internet e intenta de nuevo."}));
+ sending=false;
+ if(r.error){$("merrt").textContent=r.error==="duplicado"?"Ya recibimos una respuesta con este correo o celular. ¡Gracias!":r.error;show("merr");return}
+ $("modal").hidden=true;f.hidden=true;$("ok").hidden=false;document.querySelector(".bar").hidden=true;dots.forEach(d=>d.classList.add("done"));scrollTo({top:0})};
 </script></body></html>

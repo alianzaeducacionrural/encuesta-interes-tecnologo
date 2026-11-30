@@ -7,7 +7,7 @@
 <aside>
  <span class="tag">Panel de administración</span>
  <h1>Filtros</h1><button class="btn ghost" id="ft" type="button">Mostrar / ocultar filtros</button><div class="fl"><p>Se combinan entre sí; institución depende del municipio y técnico de la universidad.</p>
- <div class="grp"><label>Buscar</label><input id="q" placeholder="Nombre, correo o celular"></div>
+ <div class="grp"><label>Buscar</label><input id="q" placeholder="Nombre, documento, correo o celular"></div>
  <div class="grp"><label>Municipio</label><select id="fm"></select></div>
  <div class="grp"><label>Institución educativa</label><select id="fi"></select></div>
  <hr class="sep">
@@ -31,7 +31,7 @@
 <script src="config.js"></script><script src="data.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-const COLS=[["creado","Fecha"],["nombre","Nombre"],["celular","Celular"],["correo","Correo"],["municipio","Municipio"],["institucion","Institución"],["universidad","Universidad"],["programa","Técnico"],["anio","Año"],["interes","Interés"],["motivaciones","Motivaciones"],["dificultades","Dificultades"],["otra_dificultad","Otra dificultad"],["necesidad","Necesita"],["autoriza","Autoriza"]];
+const COLS=[["creado","Fecha"],["nombre","Nombre"],["documento","Documento"],["celular","Celular"],["correo","Correo"],["municipio","Municipio"],["institucion","Institución"],["universidad","Universidad"],["programa","Técnico"],["anio","Año"],["interes","Interés"],["motivaciones","Motivaciones"],["dificultades","Dificultades"],["otra_dificultad","Otra dificultad"],["necesidad","Necesita"],["autoriza","Autoriza"]];
 const INT=["Sí, quiero continuar.","Me interesa, pero necesito más información.","Tengo dudas y quisiera conocer las opciones.","Por ahora no deseo continuar."];
 let rows=[],view=[];
 const uniKey=v=>Object.keys(UNI).find(k=>UNI[k]===v);
@@ -50,7 +50,7 @@ function setup(){
 }
 function render(){
  const f={municipio:$("fm").value,institucion:$("fi").value,universidad:$("fu").value,programa:$("fp").value,interes:$("fin").value},q=$("q").value.toLowerCase();
- view=rows.filter(r=>Object.entries(f).every(([k,v])=>!v||r[k]===v)&&(!q||[r.nombre,r.correo,r.celular].join(" ").toLowerCase().includes(q)));
+ view=rows.filter(r=>Object.entries(f).every(([k,v])=>!v||r[k]===v)&&(!q||[r.nombre,r.documento,r.correo,r.celular].join(" ").toLowerCase().includes(q)));
  $("n").textContent=`Mostrando ${view.length} de ${rows.length} respuestas`;
  $("s1").textContent=view.length;$("s2").textContent=view.filter(r=>r.interes===INT[0]).length;
  $("s3").textContent=view.filter(r=>r.autoriza==="Sí").length;$("s4").textContent=new Set(view.map(r=>r.municipio)).size;

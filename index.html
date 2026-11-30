@@ -1,48 +1,63 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Encuesta de interés – Nivel tecnológico</title><link rel="stylesheet" href="style.css"></head><body><main>
-<h1>🌱 Encuesta de interés – Nivel tecnológico</h1>
+<title>Sigue creciendo · Encuesta nivel tecnológico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="hero"><div class="in">
+<span class="eyebrow">🌱 ENCUESTA PARA TÉCNICOS</span>
+<h1>Tu proyecto de vida continúa</h1>
+<p>Ser técnico es un logro y también el comienzo de nuevas oportunidades. Cuéntanos qué piensas del nivel tecnológico; te toma menos de 3 minutos.</p>
+</div></header>
+<main>
 <form id="f">
-<fieldset><legend>1. Cuéntanos quién eres</legend>
-<label>Nombre completo<input type="text" name="nombre" required></label>
-<label>Número de celular<input type="tel" name="celular" required pattern="[0-9 +]{7,15}"></label>
-<label>Correo electrónico<input type="email" name="correo" required></label>
-<label>Municipio donde vives<select id="mun" name="municipio" required></select></label>
-<label>Institución Educativa donde te graduaste de once<select id="ie" name="institucion" required></select></label>
-<label>Universidad donde cursaste el técnico<select id="uni" name="universidad" required></select></label>
-<label>Programa técnico que estás finalizando<select id="prog" name="programa" required></select></label>
-<label>Año de finalización del nivel técnico<input type="number" name="anio" min="2020" max="2035" required></label>
-</fieldset>
-<fieldset><legend>2. ¡Hablemos de tu futuro!</legend>
-<label>¿Te gustaría continuar tus estudios y avanzar al nivel tecnológico?</label>
-<div id="interes"></div>
-<label>¿Qué te motivaría a continuar estudiando?</label><div id="motiv"></div>
-</fieldset>
-<fieldset><legend>3. ¡Queremos ayudarte a lograrlo!</legend>
-<label>¿Qué podría dificultar tu continuidad académica?</label><div id="dif"></div>
-<input type="text" name="otra_dificultad" id="otra" placeholder="¿Cuál otra?" hidden>
-<label>¿Qué necesitarías para dar el siguiente paso?<textarea name="necesidad" rows="3"></textarea></label>
-</fieldset>
-<fieldset><legend>🌱 ¡Tu proyecto de vida continúa!</legend>
-<p>Queremos acompañarte para que tus sueños sigan creciendo. Ser técnico es un logro, pero también puede ser el comienzo de nuevas oportunidades.</p>
-<label>¿Nos autorizas a contactarte para compartirte información sobre las oportunidades de continuidad académica?</label><div id="aut"></div>
-</fieldset>
-<button>Enviar</button><div id="m"></div>
-</form></main>
+<section class="card"><h2><span class="num">1</span>Cuéntanos quién eres</h2><p class="sub">Tus datos nos ayudan a acompañarte de cerca.</p>
+<div class="grid">
+<label class="f full"><span class="h">Nombre completo</span><input type="text" name="nombre" autocomplete="name" required></label>
+<label class="f"><span class="h">Número de celular</span><input type="tel" name="celular" autocomplete="tel" required pattern="[0-9 +]{7,15}" inputmode="tel"></label>
+<label class="f"><span class="h">Correo electrónico</span><input type="email" name="correo" autocomplete="email" required></label>
+<label class="f"><span class="h">Municipio donde vives</span><select id="mun" name="municipio" required></select></label>
+<label class="f"><span class="h">Institución educativa donde te graduaste de once</span><select id="ie" name="institucion" required></select></label>
+<label class="f"><span class="h">Universidad donde cursaste el técnico</span><select id="uni" name="universidad" required></select></label>
+<label class="f"><span class="h">Programa técnico que estás finalizando</span><select id="prog" name="programa" required></select></label>
+<label class="f full"><span class="h">Año de finalización del nivel técnico</span><input type="number" name="anio" min="2020" max="2035" inputmode="numeric" required></label>
+</div></section>
+
+<section class="card"><h2><span class="num">2</span>¡Hablemos de tu futuro!</h2><p class="sub">No hay respuestas correctas, queremos conocerte.</p>
+<p class="q">¿Te gustaría continuar tus estudios y avanzar al nivel tecnológico?</p><div class="opts" id="interes"></div>
+<p class="q">¿Qué te motivaría a continuar estudiando? <small style="font-weight:400;color:var(--muted)">(puedes elegir varias)</small></p><div class="opts two" id="motiv"></div>
+</section>
+
+<section class="card"><h2><span class="num">3</span>¡Queremos ayudarte a lograrlo!</h2><p class="sub">Entender tus barreras nos permite buscar soluciones.</p>
+<p class="q">¿Qué podría dificultar tu continuidad académica? <small style="font-weight:400;color:var(--muted)">(puedes elegir varias)</small></p><div class="opts two" id="dif"></div>
+<input type="text" name="otra_dificultad" id="otra" placeholder="¿Cuál otra dificultad?" hidden style="margin-top:12px">
+<label class="f" style="margin-top:22px"><span class="h">¿Qué necesitarías para dar el siguiente paso?</span><textarea name="necesidad" rows="3" placeholder="Cuéntanos con tus palabras…"></textarea></label>
+</section>
+
+<section class="card consent"><h2>🌱 Un último paso</h2>
+<p class="sub">Queremos acompañarte para que tus sueños sigan creciendo.</p>
+<p class="q" style="margin-top:0">¿Nos autorizas a contactarte para compartirte información sobre las oportunidades de continuidad académica?</p>
+<div class="opts two" id="aut"></div></section>
+
+<button class="btn block" id="go">Enviar mis respuestas →</button><div id="m"></div>
+</form>
+<section class="card thanks" id="ok" hidden><div class="big">🎓</div><h2>¡Gracias por responder!</h2><p class="sub">Recibimos tu información. Pronto te contaremos las opciones para continuar.</p><button class="btn ghost" onclick="location.reload()">Enviar otra respuesta</button></section>
+</main>
 <script src="config.js"></script><script src="data.js"></script>
 <script>
-const $=id=>document.getElementById(id), opts=(el,name,type,list)=>el.innerHTML=list.map(o=>`<label class="opt"><input type="${type}" name="${name}" value="${o}" ${type=="radio"?"required":""}>${o}</label>`).join("");
+const $=id=>document.getElementById(id), opts=(el,name,type,list)=>el.innerHTML=list.map(o=>`<label class="opt"><input type="${type}" name="${name}" value="${o}" ${type=="radio"?"required":""}><span class="box"></span>${o}</label>`).join("");
 opts($("interes"),"interes","radio",["Sí, quiero continuar.","Me interesa, pero necesito más información.","Tengo dudas y quisiera conocer las opciones.","Por ahora no deseo continuar."]);
 opts($("motiv"),"motiv","checkbox",["Cumplir mis sueños y metas personales.","Tener mejores oportunidades laborales.","Fortalecer mis conocimientos.","Emprender y desarrollar mi propio proyecto.","Aportar al desarrollo de mi comunidad.","Continuar mi formación profesional."]);
 opts($("dif"),"dif","checkbox",["Situación económica.","Trabajo o responsabilidades familiares.","Transporte o distancia.","Disponibilidad de tiempo.","No contar con conectividad.","Ninguna dificultad.","Otra."]);
 opts($("aut"),"aut","radio",["Sí, autorizo.","No autorizo."]);
-fill($("mun"),Object.keys(IE),"Selecciona…"); fill($("ie"),[],"Primero el municipio");
-fill($("uni"),Object.keys(PROG).map(k=>UNI[k]),"Selecciona…"); fill($("prog"),[],"Primero la universidad");
+fill($("mun"),Object.keys(IE),"Selecciona…"); fill($("ie"),[],"Primero elige el municipio");
+fill($("uni"),Object.keys(PROG).map(k=>UNI[k]),"Selecciona…"); fill($("prog"),[],"Primero elige la universidad");
 const uniKey=v=>Object.keys(UNI).find(k=>UNI[k]===v);
 $("mun").onchange=e=>fill($("ie"),IE[e.target.value]||[],"Selecciona…");
 $("uni").onchange=e=>fill($("prog"),PROG[uniKey(e.target.value)]||[],"Selecciona…");
 document.querySelector('[value="Otra."]').onchange=e=>{$("otra").hidden=!e.target.checked};
 $("f").onsubmit=async e=>{e.preventDefault();const f=e.target,v=n=>f[n].value,all=n=>[...f.querySelectorAll(`[name=${n}]:checked`)].map(x=>x.value);
- const r=await call({nombre:v("nombre"),celular:v("celular"),correo:v("correo"),municipio:v("municipio"),institucion:v("institucion"),universidad:v("universidad"),programa:v("programa"),anio:+v("anio"),interes:v("interes"),motivaciones:all("motiv"),dificultades:all("dif"),otra_dificultad:v("otra_dificultad")||null,necesidad:v("necesidad")||null,autoriza:v("aut")==="Sí, autorizo."?"Sí":"No"}).catch(x=>({error:"Sin conexión"})),error=r.error;
- $("m").innerHTML=error?`<div class="msg err">No se pudo enviar: ${error.message}</div>`:'<div class="msg ok">¡Gracias! Recibimos tu respuesta.</div>';
- if(!error){f.reset();$("ie").disabled=$("prog").disabled=true;$("otra").hidden=true}};
+ $("go").disabled=true;$("go").textContent="Enviando…";
+ const r=await call({nombre:v("nombre"),celular:v("celular"),correo:v("correo"),municipio:v("municipio"),institucion:v("institucion"),universidad:v("universidad"),programa:v("programa"),anio:+v("anio"),interes:v("interes"),motivaciones:all("motiv"),dificultades:all("dif"),otra_dificultad:v("otra_dificultad")||null,necesidad:v("necesidad")||null,autoriza:v("aut")==="Sí, autorizo."?"Sí":"No"}).catch(()=>({error:"Sin conexión, intenta de nuevo"}));
+ if(r.error){$("m").innerHTML=`<div class="msg err">No se pudo enviar: ${r.error}</div>`;$("go").disabled=false;$("go").textContent="Enviar mis respuestas →";return}
+ f.hidden=true;$("ok").hidden=false;scrollTo({top:0,behavior:"smooth"})};
 </script></body></html>

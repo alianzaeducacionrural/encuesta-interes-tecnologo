@@ -1,15 +1,29 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Administración – Encuesta tecnológico</title><link rel="stylesheet" href="style.css"></head><body><main class="wide">
-<h1>Panel de administración</h1>
-<form id="login" style="max-width:320px"><label>Contraseña<input type="password" id="pw" required></label><br><button>Ingresar</button><div id="le"></div></form>
-<section id="panel" hidden>
-<div class="bar">
-<select id="fm"></select><select id="fi"></select><select id="fu"></select><select id="fp"></select><select id="fin"></select>
-<input type="text" id="q" placeholder="Buscar nombre / correo / celular">
+<title>Panel · Encuesta nivel tecnológico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="hero" style="padding-bottom:84px"><div class="in" style="max-width:1280px">
+<span class="eyebrow">PANEL DE ADMINISTRACIÓN</span>
+<h1>Interés en el nivel tecnológico</h1>
+<p>Respuestas de los técnicos, con filtros por municipio, institución, universidad y programa.</p>
+</div></header>
+<main class="wide">
+<div class="stats">
+ <div class="stat"><b id="s1">–</b><span>Respuestas (según filtros)</span></div>
+ <div class="stat"><b id="s2">–</b><span>Quieren continuar</span></div>
+ <div class="stat"><b id="s3">–</b><span>Autorizan contacto</span></div>
+ <div class="stat"><b id="s4">–</b><span>Municipios representados</span></div>
 </div>
-<p><b id="n"></b> respuestas <button id="csv">Descargar CSV</button> <button id="out" style="background:#666">Salir</button></p>
-<div class="scroll"><table><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table></div>
+<section class="card" style="padding:20px">
+ <div class="filters">
+  <select id="fm"></select><select id="fi"></select><select id="fu"></select><select id="fp"></select><select id="fin"></select>
+  <input type="text" id="q" placeholder="🔍 Buscar nombre, correo o celular">
+ </div>
+ <div class="toolbar"><b id="n"></b><span><button class="btn ghost" id="clr">Limpiar filtros</button> <button class="btn" id="csv">⬇ Descargar CSV</button></span></div>
+ <div class="scroll"><table><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table><div class="empty" id="empty" hidden>Sin respuestas con estos filtros.</div></div>
 </section>
+</main>
 <script src="config.js"></script><script src="data.js"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -17,34 +31,32 @@ const COLS=[["creado","Fecha"],["nombre","Nombre"],["celular","Celular"],["corre
 const INT=["Sí, quiero continuar.","Me interesa, pero necesito más información.","Tengo dudas y quisiera conocer las opciones.","Por ahora no deseo continuar."];
 let rows=[],view=[];
 const uniKey=v=>Object.keys(UNI).find(k=>UNI[k]===v);
-const cell=(k,v)=>k==="creado"?new Date(v).toLocaleString("es-CO"):Array.isArray(v)?v.join("; "):v??"";
-// Filtros en cascada: institución depende del municipio y técnico de la universidad
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const cell=(k,v)=>k==="creado"?(v?new Date(v).toLocaleString("es-CO",{dateStyle:"short",timeStyle:"short"}):""):v??"";
+const html=(k,v)=>k==="interes"?`<span class="chip c${Math.max(0,INT.indexOf(v))}">${esc(v)}</span>`:esc(cell(k,v));
 function setup(){
  fill($("fm"),Object.keys(IE),"Todos los municipios");fill($("fi"),[],"Todas las instituciones");
  fill($("fu"),Object.keys(PROG).map(k=>UNI[k]),"Todas las universidades");fill($("fp"),[],"Todos los técnicos");
  fill($("fin"),INT,"Todos los intereses");
+ // Cascada: institución depende del municipio, técnico depende de la universidad
  $("fm").onchange=e=>{fill($("fi"),IE[e.target.value]||[],"Todas las instituciones");render()};
  $("fu").onchange=e=>{fill($("fp"),PROG[uniKey(e.target.value)]||[],"Todos los técnicos");render()};
  for(const id of["fi","fp","fin"])$(id).onchange=render;$("q").oninput=render;
+ $("clr").onclick=()=>{$("q").value="";for(const id of["fm","fu","fin"])$(id).value="";fill($("fi"),[],"Todas las instituciones");fill($("fp"),[],"Todos los técnicos");render()};
  $("th").innerHTML=COLS.map(c=>`<th>${c[1]}</th>`).join("");
 }
 function render(){
  const f={municipio:$("fm").value,institucion:$("fi").value,universidad:$("fu").value,programa:$("fp").value,interes:$("fin").value},q=$("q").value.toLowerCase();
  view=rows.filter(r=>Object.entries(f).every(([k,v])=>!v||r[k]===v)&&(!q||[r.nombre,r.correo,r.celular].join(" ").toLowerCase().includes(q)));
- $("n").textContent=view.length;
- const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
- $("tb").innerHTML=view.map(r=>"<tr>"+COLS.map(c=>`<td>${esc(cell(c[0],r[c[0]]))}</td>`).join("")+"</tr>").join("");
+ $("n").textContent=view.length+" respuesta"+(view.length==1?"":"s");
+ $("s1").textContent=view.length;$("s2").textContent=view.filter(r=>r.interes===INT[0]).length;
+ $("s3").textContent=view.filter(r=>r.autoriza==="Sí").length;$("s4").textContent=new Set(view.map(r=>r.municipio)).size;
+ $("empty").hidden=view.length>0;
+ $("tb").innerHTML=view.map(r=>"<tr>"+COLS.map(c=>`<td>${html(c[0],r[c[0]])}</td>`).join("")+"</tr>").join("");
 }
-async function load(){
- const r=await call({action:"list",pw:sessionStorage.pw});
- if(r.error){sessionStorage.removeItem("pw");$("le").innerHTML=`<div class="msg err">${r.error}</div>`;return show(false)}
- rows=r.rows.reverse();render();
-}
-function show(ok){$("login").hidden=ok;$("panel").hidden=!ok;if(ok){setup();load()}}
-$("login").onsubmit=e=>{e.preventDefault();sessionStorage.pw=$("pw").value;show(true)};
-$("out").onclick=()=>{sessionStorage.removeItem("pw");location.reload()};
 $("csv").onclick=()=>{const q=v=>`"${String(v).replace(/"/g,'""')}"`;
  const t=[COLS.map(c=>q(c[1])).join(",")].concat(view.map(r=>COLS.map(c=>q(cell(c[0],r[c[0]]))).join(","))).join("\n");
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+t],{type:"text/csv"}));a.download="respuestas.csv";a.click()};
-show(!!sessionStorage.pw);
-</script></main></body></html>
+setup();
+call({action:"list"}).then(r=>{rows=(r.rows||[]).reverse();render()}).catch(()=>{$("n").textContent="No se pudo cargar"});
+</script></body></html>

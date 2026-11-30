@@ -1,29 +1,33 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Panel · Encuesta nivel tecnológico</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body>
-<header class="hero" style="padding-bottom:84px"><div class="in" style="max-width:1280px">
-<span class="eyebrow">PANEL DE ADMINISTRACIÓN</span>
-<h1>Interés en el nivel tecnológico</h1>
-<p>Respuestas de los técnicos, con filtros por municipio, institución, universidad y programa.</p>
-</div></header>
-<main class="wide">
-<div class="stats">
- <div class="stat"><b id="s1">–</b><span>Respuestas (según filtros)</span></div>
- <div class="stat"><b id="s2">–</b><span>Quieren continuar</span></div>
- <div class="stat"><b id="s3">–</b><span>Autorizan contacto</span></div>
- <div class="stat"><b id="s4">–</b><span>Municipios representados</span></div>
-</div>
-<section class="card" style="padding:20px">
- <div class="filters">
-  <select id="fm"></select><select id="fi"></select><select id="fu"></select><select id="fp"></select><select id="fin"></select>
-  <input type="text" id="q" placeholder="🔍 Buscar nombre, correo o celular">
+<div class="adm">
+<aside>
+ <span class="tag">Panel de administración</span>
+ <h1>Filtros</h1><p>Se combinan entre sí; institución depende del municipio y técnico de la universidad.</p>
+ <div class="grp"><label>Buscar</label><input id="q" placeholder="Nombre, correo o celular"></div>
+ <div class="grp"><label>Municipio</label><select id="fm"></select></div>
+ <div class="grp"><label>Institución educativa</label><select id="fi"></select></div>
+ <hr class="sep">
+ <div class="grp"><label>Universidad</label><select id="fu"></select></div>
+ <div class="grp"><label>Programa técnico</label><select id="fp"></select></div>
+ <hr class="sep">
+ <div class="grp"><label>Interés en continuar</label><select id="fin"></select></div>
+ <button class="btn ghost" id="clr">Limpiar filtros</button>
+ <button class="btn" id="csv">Descargar CSV</button>
+</aside>
+<main>
+ <div class="top"><div><h2>Interés en el nivel tecnológico</h2><span id="n"></span></div></div>
+ <div class="stats">
+  <div class="stat"><b id="s1">–</b><span>Respuestas</span></div>
+  <div class="stat"><b id="s2">–</b><span>Quieren continuar</span></div>
+  <div class="stat"><b id="s3">–</b><span>Autorizan contacto</span></div>
+  <div class="stat"><b id="s4">–</b><span>Municipios</span></div>
  </div>
- <div class="toolbar"><b id="n"></b><span><button class="btn ghost" id="clr">Limpiar filtros</button> <button class="btn" id="csv">⬇ Descargar CSV</button></span></div>
  <div class="scroll"><table><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table><div class="empty" id="empty" hidden>Sin respuestas con estos filtros.</div></div>
-</section>
-</main>
+</main></div>
 <script src="config.js"></script><script src="data.js"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -37,8 +41,7 @@ const html=(k,v)=>k==="interes"?`<span class="chip c${Math.max(0,INT.indexOf(v))
 function setup(){
  fill($("fm"),Object.keys(IE),"Todos los municipios");fill($("fi"),[],"Todas las instituciones");
  fill($("fu"),Object.keys(PROG).map(k=>UNI[k]),"Todas las universidades");fill($("fp"),[],"Todos los técnicos");
- fill($("fin"),INT,"Todos los intereses");
- // Cascada: institución depende del municipio, técnico depende de la universidad
+ fill($("fin"),INT,"Todos");
  $("fm").onchange=e=>{fill($("fi"),IE[e.target.value]||[],"Todas las instituciones");render()};
  $("fu").onchange=e=>{fill($("fp"),PROG[uniKey(e.target.value)]||[],"Todos los técnicos");render()};
  for(const id of["fi","fp","fin"])$(id).onchange=render;$("q").oninput=render;
@@ -48,7 +51,7 @@ function setup(){
 function render(){
  const f={municipio:$("fm").value,institucion:$("fi").value,universidad:$("fu").value,programa:$("fp").value,interes:$("fin").value},q=$("q").value.toLowerCase();
  view=rows.filter(r=>Object.entries(f).every(([k,v])=>!v||r[k]===v)&&(!q||[r.nombre,r.correo,r.celular].join(" ").toLowerCase().includes(q)));
- $("n").textContent=view.length+" respuesta"+(view.length==1?"":"s");
+ $("n").textContent=`Mostrando ${view.length} de ${rows.length} respuestas`;
  $("s1").textContent=view.length;$("s2").textContent=view.filter(r=>r.interes===INT[0]).length;
  $("s3").textContent=view.filter(r=>r.autoriza==="Sí").length;$("s4").textContent=new Set(view.map(r=>r.municipio)).size;
  $("empty").hidden=view.length>0;

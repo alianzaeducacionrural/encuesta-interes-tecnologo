@@ -1,50 +1,57 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sigue creciendo · Encuesta nivel tecnológico</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body>
-<header class="hero"><div class="in">
-<span class="eyebrow">🌱 ENCUESTA PARA TÉCNICOS</span>
-<h1>Tu proyecto de vida continúa</h1>
-<p>Ser técnico es un logro y también el comienzo de nuevas oportunidades. Cuéntanos qué piensas del nivel tecnológico; te toma menos de 3 minutos.</p>
-</div></header>
-<main>
-<form id="f">
-<section class="card"><h2><span class="num">1</span>Cuéntanos quién eres</h2><p class="sub">Tus datos nos ayudan a acompañarte de cerca.</p>
-<div class="grid">
-<label class="f full"><span class="h">Nombre completo</span><input type="text" name="nombre" autocomplete="name" required></label>
-<label class="f"><span class="h">Número de celular</span><input type="tel" name="celular" autocomplete="tel" required pattern="[0-9 +]{7,15}" inputmode="tel"></label>
-<label class="f"><span class="h">Correo electrónico</span><input type="email" name="correo" autocomplete="email" required></label>
-<label class="f"><span class="h">Municipio donde vives</span><select id="mun" name="municipio" required></select></label>
-<label class="f"><span class="h">Institución educativa donde te graduaste de once</span><select id="ie" name="institucion" required></select></label>
-<label class="f"><span class="h">Universidad donde cursaste el técnico</span><select id="uni" name="universidad" required></select></label>
-<label class="f"><span class="h">Programa técnico que estás finalizando</span><select id="prog" name="programa" required></select></label>
-<label class="f full"><span class="h">Año de finalización del nivel técnico</span><input type="number" name="anio" min="2020" max="2035" inputmode="numeric" required></label>
-</div></section>
-
-<section class="card"><h2><span class="num">2</span>¡Hablemos de tu futuro!</h2><p class="sub">No hay respuestas correctas, queremos conocerte.</p>
-<p class="q">¿Te gustaría continuar tus estudios y avanzar al nivel tecnológico?</p><div class="opts" id="interes"></div>
-<p class="q">¿Qué te motivaría a continuar estudiando? <small style="font-weight:400;color:var(--muted)">(puedes elegir varias)</small></p><div class="opts two" id="motiv"></div>
-</section>
-
-<section class="card"><h2><span class="num">3</span>¡Queremos ayudarte a lograrlo!</h2><p class="sub">Entender tus barreras nos permite buscar soluciones.</p>
-<p class="q">¿Qué podría dificultar tu continuidad académica? <small style="font-weight:400;color:var(--muted)">(puedes elegir varias)</small></p><div class="opts two" id="dif"></div>
-<input type="text" name="otra_dificultad" id="otra" placeholder="¿Cuál otra dificultad?" hidden style="margin-top:12px">
-<label class="f" style="margin-top:22px"><span class="h">¿Qué necesitarías para dar el siguiente paso?</span><textarea name="necesidad" rows="3" placeholder="Cuéntanos con tus palabras…"></textarea></label>
-</section>
-
-<section class="card consent"><h2>🌱 Un último paso</h2>
-<p class="sub">Queremos acompañarte para que tus sueños sigan creciendo.</p>
-<p class="q" style="margin-top:0">¿Nos autorizas a contactarte para compartirte información sobre las oportunidades de continuidad académica?</p>
-<div class="opts two" id="aut"></div></section>
-
-<button class="btn block" id="go">Enviar mis respuestas →</button><div id="m"></div>
+<div class="split">
+<aside class="side">
+ <span class="tag">Encuesta · Nivel tecnológico</span>
+ <h1>Ser técnico es el <em>comienzo</em>.</h1>
+ <p class="lead">Cuéntanos qué piensas de seguir estudiando. Son 3 pasos y menos de 3 minutos.</p>
+ <div class="steps" id="steps">
+  <div class="stp on"><i>1</i>Quién eres</div>
+  <div class="stp"><i>2</i>Tu futuro</div>
+  <div class="stp"><i>3</i>Cómo ayudarte</div>
+ </div>
+</aside>
+<section class="stage">
+<div class="bar"><b id="pb"></b></div>
+<form id="f" novalidate>
+ <div class="step on">
+  <h2>Cuéntanos quién eres</h2><p class="sub">Con estos datos podremos acompañarte de cerca.</p>
+  <div class="fields">
+   <label class="fld full"><span>Nombre completo</span><input name="nombre" autocomplete="name" required></label>
+   <label class="fld"><span>Número de celular</span><input name="celular" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9 +]{7,15}" required></label>
+   <label class="fld"><span>Correo electrónico</span><input name="correo" type="email" autocomplete="email" required></label>
+   <label class="fld"><span>Municipio donde vives</span><select id="mun" name="municipio" required></select></label>
+   <label class="fld"><span>Institución educativa donde te graduaste de once</span><select id="ie" name="institucion" required></select></label>
+   <label class="fld"><span>Universidad donde cursaste el técnico</span><select id="uni" name="universidad" required></select></label>
+   <label class="fld"><span>Programa técnico que estás finalizando</span><select id="prog" name="programa" required></select></label>
+   <label class="fld full"><span>Año de finalización del nivel técnico</span><input name="anio" type="number" min="2020" max="2035" inputmode="numeric" required></label>
+  </div>
+ </div>
+ <div class="step">
+  <h2>¡Hablemos de tu futuro!</h2><p class="sub">No hay respuestas correctas, queremos conocerte.</p>
+  <p class="qt">¿Te gustaría continuar tus estudios y avanzar al nivel tecnológico?</p><div class="list" id="interes"></div>
+  <p class="qt" style="margin-top:34px">¿Qué te motivaría a continuar estudiando? <small>Puedes elegir varias</small></p><div class="list two" id="motiv"></div>
+ </div>
+ <div class="step">
+  <h2>¡Queremos ayudarte a lograrlo!</h2><p class="sub">Entender tus barreras nos permite buscar soluciones.</p>
+  <p class="qt">¿Qué podría dificultar tu continuidad académica? <small>Puedes elegir varias</small></p><div class="list two" id="dif"></div>
+  <label class="fld" id="otrawrap" hidden style="margin-top:18px"><span>¿Cuál otra dificultad?</span><input name="otra_dificultad" id="otra"></label>
+  <label class="fld" style="margin-top:30px"><span>¿Qué necesitarías para dar el siguiente paso?</span><textarea name="necesidad" placeholder="Cuéntanos con tus palabras…"></textarea></label>
+  <p class="qt" style="margin-top:34px">¿Nos autorizas a contactarte con información sobre oportunidades de continuidad académica?</p>
+  <div class="list two" id="aut"></div>
+ </div>
+ <div class="nav"><button type="button" class="btn ghost" id="back" hidden>← Atrás</button><button type="button" class="btn" id="next">Continuar →</button></div>
+ <div class="err" id="m"></div>
 </form>
-<section class="card thanks" id="ok" hidden><div class="big">🎓</div><h2>¡Gracias por responder!</h2><p class="sub">Recibimos tu información. Pronto te contaremos las opciones para continuar.</p><button class="btn ghost" onclick="location.reload()">Enviar otra respuesta</button></section>
-</main>
+<div class="done" id="ok" hidden><div class="big">🎓</div><h2>¡Gracias por responder!</h2><p class="sub">Tu proyecto de vida continúa. Pronto te contaremos las opciones para seguir creciendo.</p><button class="btn dark" onclick="location.reload()">Enviar otra respuesta</button></div>
+</section></div>
 <script src="config.js"></script><script src="data.js"></script>
 <script>
-const $=id=>document.getElementById(id), opts=(el,name,type,list)=>el.innerHTML=list.map(o=>`<label class="opt"><input type="${type}" name="${name}" value="${o}" ${type=="radio"?"required":""}><span class="box"></span>${o}</label>`).join("");
+const $=id=>document.getElementById(id),L="ABCDEFG";
+const opts=(el,name,type,list)=>el.innerHTML=list.map((o,i)=>`<label class="opt"><input type="${type}" name="${name}" value="${o}"><span class="k">${L[i]}</span>${o}</label>`).join("");
 opts($("interes"),"interes","radio",["Sí, quiero continuar.","Me interesa, pero necesito más información.","Tengo dudas y quisiera conocer las opciones.","Por ahora no deseo continuar."]);
 opts($("motiv"),"motiv","checkbox",["Cumplir mis sueños y metas personales.","Tener mejores oportunidades laborales.","Fortalecer mis conocimientos.","Emprender y desarrollar mi propio proyecto.","Aportar al desarrollo de mi comunidad.","Continuar mi formación profesional."]);
 opts($("dif"),"dif","checkbox",["Situación económica.","Trabajo o responsabilidades familiares.","Transporte o distancia.","Disponibilidad de tiempo.","No contar con conectividad.","Ninguna dificultad.","Otra."]);
@@ -54,10 +61,24 @@ fill($("uni"),Object.keys(PROG).map(k=>UNI[k]),"Selecciona…"); fill($("prog"),
 const uniKey=v=>Object.keys(UNI).find(k=>UNI[k]===v);
 $("mun").onchange=e=>fill($("ie"),IE[e.target.value]||[],"Selecciona…");
 $("uni").onchange=e=>fill($("prog"),PROG[uniKey(e.target.value)]||[],"Selecciona…");
-document.querySelector('[value="Otra."]').onchange=e=>{$("otra").hidden=!e.target.checked};
-$("f").onsubmit=async e=>{e.preventDefault();const f=e.target,v=n=>f[n].value,all=n=>[...f.querySelectorAll(`[name=${n}]:checked`)].map(x=>x.value);
- $("go").disabled=true;$("go").textContent="Enviando…";
- const r=await call({nombre:v("nombre"),celular:v("celular"),correo:v("correo"),municipio:v("municipio"),institucion:v("institucion"),universidad:v("universidad"),programa:v("programa"),anio:+v("anio"),interes:v("interes"),motivaciones:all("motiv"),dificultades:all("dif"),otra_dificultad:v("otra_dificultad")||null,necesidad:v("necesidad")||null,autoriza:v("aut")==="Sí, autorizo."?"Sí":"No"}).catch(()=>({error:"Sin conexión, intenta de nuevo"}));
- if(r.error){$("m").innerHTML=`<div class="msg err">No se pudo enviar: ${r.error}</div>`;$("go").disabled=false;$("go").textContent="Enviar mis respuestas →";return}
- f.hidden=true;$("ok").hidden=false;scrollTo({top:0,behavior:"smooth"})};
+document.querySelector('[value="Otra."]').onchange=e=>{$("otrawrap").hidden=!e.target.checked};
+
+// Wizard de 3 pasos; cada paso valida sus propios campos antes de avanzar
+const steps=[...document.querySelectorAll(".step")],dots=[...document.querySelectorAll(".stp")];let cur=0;
+function go(n){cur=n;steps.forEach((s,i)=>s.classList.toggle("on",i==n));
+ dots.forEach((d,i)=>{d.classList.toggle("on",i==n);d.classList.toggle("done",i<n)});
+ $("pb").style.width=(n+1)*33.34+"%";$("back").hidden=n==0;$("next").textContent=n==2?"Enviar respuestas ✓":"Continuar →";$("m").textContent="";scrollTo({top:0,behavior:"smooth"})}
+function valid(){const s=steps[cur];
+ for(const el of s.querySelectorAll("input,select,textarea")){if(!el.checkValidity()){el.reportValidity();return false}}
+ const need=cur==1?["interes"]:cur==2?["aut"]:[];
+ for(const n of need)if(!$("f").querySelector(`[name=${n}]:checked`)){$("m").textContent="Por favor elige una opción para continuar.";return false}
+ return true}
+$("back").onclick=()=>go(cur-1);
+$("next").onclick=async()=>{if(!valid())return;if(cur<2)return go(cur+1);
+ const f=$("f"),v=n=>f[n].value,all=n=>[...f.querySelectorAll(`[name=${n}]:checked`)].map(x=>x.value);
+ $("next").disabled=true;$("next").textContent="Enviando…";
+ const r=await call({nombre:v("nombre"),celular:v("celular"),correo:v("correo"),municipio:v("municipio"),institucion:v("institucion"),universidad:v("universidad"),programa:v("programa"),anio:+v("anio"),interes:f.querySelector("[name=interes]:checked").value,motivaciones:all("motiv"),dificultades:all("dif"),otra_dificultad:v("otra_dificultad")||null,necesidad:v("necesidad")||null,autoriza:f.querySelector("[name=aut]:checked").value==="Sí, autorizo."?"Sí":"No"}).catch(()=>({error:"Sin conexión, intenta de nuevo"}));
+ $("next").disabled=false;
+ if(r.error){$("m").textContent="No se pudo enviar: "+r.error;$("next").textContent="Enviar respuestas ✓";return}
+ f.hidden=true;$("ok").hidden=false;document.querySelector(".bar").hidden=true;dots.forEach(d=>d.classList.add("done"))};
 </script></body></html>

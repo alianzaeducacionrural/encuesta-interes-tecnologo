@@ -1,0 +1,48 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Encuesta de interés – Nivel tecnológico</title><link rel="stylesheet" href="style.css"></head><body><main>
+<h1>🌱 Encuesta de interés – Nivel tecnológico</h1>
+<form id="f">
+<fieldset><legend>1. Cuéntanos quién eres</legend>
+<label>Nombre completo<input type="text" name="nombre" required></label>
+<label>Número de celular<input type="tel" name="celular" required pattern="[0-9 +]{7,15}"></label>
+<label>Correo electrónico<input type="email" name="correo" required></label>
+<label>Municipio donde vives<select id="mun" name="municipio" required></select></label>
+<label>Institución Educativa donde te graduaste de once<select id="ie" name="institucion" required></select></label>
+<label>Universidad donde cursaste el técnico<select id="uni" name="universidad" required></select></label>
+<label>Programa técnico que estás finalizando<select id="prog" name="programa" required></select></label>
+<label>Año de finalización del nivel técnico<input type="number" name="anio" min="2020" max="2035" required></label>
+</fieldset>
+<fieldset><legend>2. ¡Hablemos de tu futuro!</legend>
+<label>¿Te gustaría continuar tus estudios y avanzar al nivel tecnológico?</label>
+<div id="interes"></div>
+<label>¿Qué te motivaría a continuar estudiando?</label><div id="motiv"></div>
+</fieldset>
+<fieldset><legend>3. ¡Queremos ayudarte a lograrlo!</legend>
+<label>¿Qué podría dificultar tu continuidad académica?</label><div id="dif"></div>
+<input type="text" name="otra_dificultad" id="otra" placeholder="¿Cuál otra?" hidden>
+<label>¿Qué necesitarías para dar el siguiente paso?<textarea name="necesidad" rows="3"></textarea></label>
+</fieldset>
+<fieldset><legend>🌱 ¡Tu proyecto de vida continúa!</legend>
+<p>Queremos acompañarte para que tus sueños sigan creciendo. Ser técnico es un logro, pero también puede ser el comienzo de nuevas oportunidades.</p>
+<label>¿Nos autorizas a contactarte para compartirte información sobre las oportunidades de continuidad académica?</label><div id="aut"></div>
+</fieldset>
+<button>Enviar</button><div id="m"></div>
+</form></main>
+<script src="config.js"></script><script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id), opts=(el,name,type,list)=>el.innerHTML=list.map(o=>`<label class="opt"><input type="${type}" name="${name}" value="${o}" ${type=="radio"?"required":""}>${o}</label>`).join("");
+opts($("interes"),"interes","radio",["Sí, quiero continuar.","Me interesa, pero necesito más información.","Tengo dudas y quisiera conocer las opciones.","Por ahora no deseo continuar."]);
+opts($("motiv"),"motiv","checkbox",["Cumplir mis sueños y metas personales.","Tener mejores oportunidades laborales.","Fortalecer mis conocimientos.","Emprender y desarrollar mi propio proyecto.","Aportar al desarrollo de mi comunidad.","Continuar mi formación profesional."]);
+opts($("dif"),"dif","checkbox",["Situación económica.","Trabajo o responsabilidades familiares.","Transporte o distancia.","Disponibilidad de tiempo.","No contar con conectividad.","Ninguna dificultad.","Otra."]);
+opts($("aut"),"aut","radio",["Sí, autorizo.","No autorizo."]);
+fill($("mun"),Object.keys(IE),"Selecciona…"); fill($("ie"),[],"Primero el municipio");
+fill($("uni"),Object.keys(PROG).map(k=>UNI[k]),"Selecciona…"); fill($("prog"),[],"Primero la universidad");
+const uniKey=v=>Object.keys(UNI).find(k=>UNI[k]===v);
+$("mun").onchange=e=>fill($("ie"),IE[e.target.value]||[],"Selecciona…");
+$("uni").onchange=e=>fill($("prog"),PROG[uniKey(e.target.value)]||[],"Selecciona…");
+document.querySelector('[value="Otra."]').onchange=e=>{$("otra").hidden=!e.target.checked};
+$("f").onsubmit=async e=>{e.preventDefault();const f=e.target,v=n=>f[n].value,all=n=>[...f.querySelectorAll(`[name=${n}]:checked`)].map(x=>x.value);
+ const r=await call({nombre:v("nombre"),celular:v("celular"),correo:v("correo"),municipio:v("municipio"),institucion:v("institucion"),universidad:v("universidad"),programa:v("programa"),anio:+v("anio"),interes:v("interes"),motivaciones:all("motiv"),dificultades:all("dif"),otra_dificultad:v("otra_dificultad")||null,necesidad:v("necesidad")||null,autoriza:v("aut")==="Sí, autorizo."?"Sí":"No"}).catch(x=>({error:"Sin conexión"})),error=r.error;
+ $("m").innerHTML=error?`<div class="msg err">No se pudo enviar: ${error.message}</div>`:'<div class="msg ok">¡Gracias! Recibimos tu respuesta.</div>';
+ if(!error){f.reset();$("ie").disabled=$("prog").disabled=true;$("otra").hidden=true}};
+</script></body></html>
